@@ -441,9 +441,9 @@
   </div>
 
   <script>
-    // In production, remember to secure your API key via backend
-    const OPENROUTER_API_KEY = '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';
-    const OPENROUTER_URL = `https://openrouter.ai/api/v1/chat/completions`;
+    // Direct Gemini API (same key + model used in INTimg project)
+    const GEMINI_API_KEY = 'AIzaSyCohs132QzDOu1QZbOxdg9CBCRdzXqtpCc';
+    const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
 
     const EXAMPLES = [
       {
@@ -527,61 +527,25 @@
 
     textInput.addEventListener('input', updateUI);
 
-    // ─── Call AI (with retry + fallback models) ─────────────────────────────
-
-    const FREE_MODELS = [
-      "meta-llama/llama-3.3-70b-instruct:free",
-      "qwen/qwen3-4b:free",
-      "google/gemma-3-27b-it:free",
-      "mistralai/mistral-small-3.1-24b-instruct:free",
-    ];
+    // ─── Call Gemini API directly ───────────────────────────────────────────
 
     async function callGemini(systemPrompt, userText) {
-      const prompt = `${systemPrompt}\n\nHere is the complex text:\n"${userText}"`;
-
-      for (let i = 0; i < FREE_MODELS.length; i++) {
-        const model = FREE_MODELS[i];
-        console.log(`Trying model: ${model}...`);
-
-        try {
-          const res = await fetch(OPENROUTER_URL, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${OPENROUTER_API_KEY}`
-            },
-            body: JSON.stringify({
-              model: model,
-              messages: [{ role: "user", content: prompt }],
-              temperature: 0.7
-            })
-          });
-
-          if (res.status === 429) {
-            console.warn(`${model} is rate-limited, trying next model...`);
-            await new Promise(r => setTimeout(r, 1500));
-            continue;
-          }
-
-          if (!res.ok) {
-            const errorText = await res.text();
-            console.warn(`${model} failed (${res.status}):`, errorText);
-            continue;
-          }
-
-          const data = await res.json();
-          const text = data.choices?.[0]?.message?.content?.trim();
-          if (!text) { console.warn(`${model} returned empty.`); continue; }
-
-          console.log(`Success with model: ${model}`);
-          return text;
-        } catch (err) {
-          console.warn(`${model} network error:`, err.message);
-          continue;
-        }
+      const res = await fetch(GEMINI_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `${systemPrompt}\n\nHere is the complex text:\n"${userText}"` }] }]
+        })
+      });
+      if (!res.ok) {
+        const errorText = await res.text();
+        console.error('Gemini Error:', errorText);
+        throw new Error(`Gemini API Error: ${res.status}`);
       }
-
-      throw new Error('All models are currently rate-limited. Please wait a minute and try again.');
+      const data = await res.json();
+      const text = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      if (!text) throw new Error('Received empty response.');
+      return text;
     }
 
     async function generate() {
