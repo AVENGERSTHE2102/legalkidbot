@@ -415,8 +415,8 @@
 
     <!-- ── Actions ── -->
     <div class="actions">
-      <button class="btn btn-primary" id="generate-btn" onclick="generate()" disabled>✨ Simplify</button>
-      <button class="btn btn-ghost" id="clear-btn" onclick="clearAll()" style="display: none;">↺ Clear</button>
+      <button type="button" class="btn btn-primary" id="generate-btn" disabled>✨ Simplify</button>
+      <button type="button" class="btn btn-ghost" id="clear-btn" style="display: none;">↺ Clear</button>
     </div>
 
     <div class="error-box" id="error-box"></div>
@@ -433,7 +433,7 @@
         <h2 style="margin:0; text-transform:none; letter-spacing:0; font-size:1.15rem; color:var(--text);">💡 Your
           Explanation</h2>
         <div style="display:flex; gap:0.5rem;">
-          <button class="btn btn-ghost btn-sm" id="copy-btn" onclick="copyExplanation()">📋 Copy</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="copy-btn">📋 Copy</button>
         </div>
       </div>
       <div class="explanation-box" id="explanation-output"></div>
@@ -442,7 +442,7 @@
 
   <script>
     // Direct Gemini API (same key + model used in INTimg project)
-    const GEMINI_API_KEY = 'AIzaSyCohs132QzDOu1QZbOxdg9CBCRdzXqtpCc';
+    const GEMINI_API_KEY = 'AIzaSyBF14foFOm3GuXbIC-IJSEDHGnSk8qmt1M';
     const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
 
     const EXAMPLES = [
@@ -585,7 +585,8 @@ Guidelines:
         }, 100);
 
       } catch (err) {
-        errorBox.textContent = 'Oops! ' + err.message;
+        console.error('Generate error:', err);
+        errorBox.textContent = 'Oops! ' + (err.message || 'Something went wrong.');
         errorBox.classList.add('show');
       } finally {
         loader.classList.remove('show');
@@ -606,6 +607,25 @@ Guidelines:
     renderExamples();
     renderAudiences();
     updateUI();
+
+    // ─── Event Listeners (prevents page refresh) ──────────────────────────
+    generateBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      generate();
+    });
+
+    clearBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      clearAll();
+    });
+
+    document.getElementById('copy-btn').addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      copyExplanation();
+    });
   </script>
 </body>
 
