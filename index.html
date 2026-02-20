@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explain Like I'm 5 (ELI5)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --primary-glow: rgba(59, 130, 246, 0.22);
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #334155;
+      --border: #475569;
+      --border-active: #3b82f6;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --error: #f87171;
+      --success: #34d399;
+      --radius: 12px;
+      --radius-lg: 20px;
+      --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(ellipse at 15% 15%, rgba(59, 130, 246, 0.15) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 85%, rgba(16, 185, 129, 0.1) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.08) 0%, transparent 40%);
+    }
+
+    .app {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    /* ── Header ── */
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-icon {
+      width: 68px;
+      height: 68px;
+      background: linear-gradient(135deg, #2563eb, #60a5fa);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.1rem;
+      font-size: 30px;
+      box-shadow: 0 0 40px rgba(59, 130, 246, 0.35);
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #bfdbfe, #60a5fa 50%, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.97rem;
+    }
+
+    header p strong {
+      color: var(--text);
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+    }
+
+    /* ── Complex Text Input ── */
+    .text-input-wrap {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+
+    .text-textarea {
+      width: 100%;
+      padding: 1.25rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+      resize: vertical;
+      min-height: 140px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+
+    .text-textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    .text-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* ── Chips ── */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .chip {
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .chip:hover {
+      border-color: rgba(59, 130, 246, 0.5);
+      color: var(--text);
+      background: var(--card-hover);
+    }
+
+    .chip.active {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .example-chip {
+      background: transparent;
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .example-chip:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border-style: solid;
+    }
+
+    /* ── Buttons ── */
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.85rem 1.75rem;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #60a5fa);
+      color: white;
+      box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #1d4ed8, #93c5fd);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(37, 99, 235, 0.5);
+    }
+
+    .btn-primary:disabled {
+      background: rgba(59, 130, 246, 0.2);
+      color: rgba(255, 255, 255, 0.3);
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-ghost:hover {
+      background: var(--primary-glow);
+    }
+
+    .btn-sm {
+      padding: 0.45rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    /* ── Loader ── */
+    .loader {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 3rem;
+      color: var(--text-muted);
+    }
+
+    .loader.show {
+      display: flex;
+    }
+
+    .spinner-ring {
+      width: 48px;
+      height: 48px;
+      border: 4px solid rgba(59, 130, 246, 0.2);
+      border-left-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ── Error ── */
+    .error-box {
+      display: none;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      color: var(--error);
+      font-size: 0.88rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .error-box.show {
+      display: block;
+    }
+
+    /* ── Result ── */
+    .result {
+      display: none;
+      margin-top: 2rem;
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+    }
+
+    .result.show {
+      display: block;
+      animation: fadeSlideIn 0.4s ease;
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .explanation-box {
+      background: var(--card);
+      border: 1px solid var(--border-active);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: 0 0 30px rgba(59, 130, 246, 0.15);
+      line-height: 1.8;
+      font-size: 1.05rem;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .explanation-box p {
+      margin-bottom: 1rem;
+    }
+
+    .explanation-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .explanation-box strong {
+      color: #93c5fd;
+    }
+
+    /* ── Markdown styling within box ── */
+    .explanation-box h3 {
+      font-size: 1.2rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #bfdbfe;
+    }
+
+    .explanation-box ul {
+      margin-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .explanation-box li {
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 640px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .app {
+        padding: 1.5rem 1rem;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header>
+      <div class="header-icon">🧠</div>
+      <h1>Explain Like I'm 5</h1>
+      <p>Paste complex science, law, or tech literature, and Gemini will <strong>rewrite it so a child can
+          understand.</strong></p>
+    </header>
+
+    <!-- ── Input ── -->
+    <section>
+      <h2>📝 Complex Text</h2>
+      <div class="text-input-wrap">
+        <textarea class="text-textarea" id="text-input"
+          placeholder="e.g. Quantum entanglement is a physical phenomenon that occurs when a group of particles is generated, interact, or share spatial proximity in a manner such that the quantum state of each particle of the group cannot be described independently of the state of the others..."></textarea>
+      </div>
+
+      <div style="margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.85rem;">Try an example:</div>
+      <div class="chips" id="examples-container">
+        <!-- Examples generated via JS -->
+      </div>
+    </section>
+
+    <!-- ── Level of Simplicity ── -->
+    <section>
+      <h2>👶 Target Audience</h2>
+      <div class="chips" id="audience-container">
+        <!-- Audiences generated via JS -->
+      </div>
+    </section>
+
+    <!-- ── Actions ── -->
+    <div class="actions">
+      <button class="btn btn-primary" id="generate-btn" onclick="generate()" disabled>✨ Simplify</button>
+      <button class="btn btn-ghost" id="clear-btn" onclick="clearAll()" style="display: none;">↺ Clear</button>
+    </div>
+
+    <div class="error-box" id="error-box"></div>
+
+    <!-- ── Loader ── -->
+    <div class="loader" id="loader">
+      <div class="spinner-ring"></div>
+      <p>Consulting with the smartest 5-year-old...</p>
+    </div>
+
+    <!-- ── Result ── -->
+    <div class="result" id="result">
+      <div class="result-header">
+        <h2 style="margin:0; text-transform:none; letter-spacing:0; font-size:1.15rem; color:var(--text);">💡 Your
+          Explanation</h2>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="btn btn-ghost btn-sm" id="copy-btn" onclick="copyExplanation()">📋 Copy</button>
+        </div>
+      </div>
+      <div class="explanation-box" id="explanation-output"></div>
+    </div>
+  </div>
+
+  <script>
+    // In production, remember to secure your API key via backend
+    const GEMINI_API_KEY = 'AIzaSyCohs132QzDOu1QZbOxdg9CBCRdzXqtpCc';
+    const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`;
+
+    const EXAMPLES = [
+      {
+        label: "Quantum Mechanics",
+        icon: "⚛️",
+        text: "Quantum entanglement is a physical phenomenon that occurs when a group of particles is generated, interact, or share spatial proximity in a manner such that the quantum state of each particle of the group cannot be described independently of the state of the others, including when the particles are separated by a large distance."
+      },
+      {
+        label: "Legal Jargon",
+        icon: "⚖️",
+        text: "The party of the first part shall indemnify and hold harmless the party of the second part against any and all claims, liabilities, damages, and expenses arising directly or indirectly out of any breach of the covenants contained herein, save and except those resulting from gross negligence."
+      },
+      {
+        label: "Economics",
+        icon: "📈",
+        text: "Quantitative easing is a monetary policy whereby a central bank buys predetermined amounts of government bonds or other financial assets in order to inject liquidity directly into the economy, aiming to lower the yield curve and stimulate economic growth when standard monetary policy has become ineffective."
+      }
+    ];
+
+    const AUDIENCES = [
+      { id: 'toddler', label: 'Toddler (3 yrs)', icon: '🍼', prompt: 'Explain this to a 3-year-old toddler. Use playful, extremely simple words, make up a tiny story or use toys as analogies, and keep it very brief.' },
+      { id: 'eli5', label: 'Kindergarten (5 yrs)', icon: '🖍️', prompt: 'Explain this to a 5-year-old. Use very simple everyday words, fun analogies (like animals, cars, space), and speak directly and warmly.' },
+      { id: 'middle', label: 'Middle School (12 yrs)', icon: '🎒', prompt: 'Explain this to a 12-year-old middle schooler. You don\'t need to be too childish, but avoid extreme jargon. Make it relatable, engaging, and clear, using good real-world examples.' },
+      { id: 'grandma', label: 'Grandma/Grandpa', icon: '👵', prompt: 'Explain this to an elderly grandparent who has no background in this modern topic. Be respectful, use analogies related to everyday life from decades past, avoid talking down, and clear up the confusing modern jargon gently.' },
+    ];
+
+    let selectedAudience = 'eli5'; // default
+
+    const textInput = document.getElementById('text-input');
+    const generateBtn = document.getElementById('generate-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const errorBox = document.getElementById('error-box');
+    const loader = document.getElementById('loader');
+    const resultSec = document.getElementById('result');
+    const explanationOutput = document.getElementById('explanation-output');
+
+    // ─── Render UI ─────────────────────────────────────────────────────────────
+
+    function renderExamples() {
+      const container = document.getElementById('examples-container');
+      container.innerHTML = EXAMPLES.map((ex, i) => `
+        <button class="chip example-chip" onclick="loadExample(${i})">
+          ${ex.icon} ${ex.label}
+        </button>
+      `).join('');
+    }
+
+    function renderAudiences() {
+      const container = document.getElementById('audience-container');
+      container.innerHTML = AUDIENCES.map(aud => `
+        <button class="chip ${selectedAudience === aud.id ? 'active' : ''}" onclick="selectAudience('${aud.id}')">
+          ${aud.icon} ${aud.label}
+        </button>
+      `).join('');
+    }
+
+    function loadExample(index) {
+      textInput.value = EXAMPLES[index].text;
+      updateUI();
+    }
+
+    function selectAudience(id) {
+      selectedAudience = id;
+      renderAudiences();
+    }
+
+    function updateUI() {
+      const hasText = textInput.value.trim().length > 0;
+      generateBtn.disabled = !hasText;
+      clearBtn.style.display = hasText ? 'inline-flex' : 'none';
+    }
+
+    function clearAll() {
+      textInput.value = '';
+      resultSec.classList.remove('show');
+      errorBox.classList.remove('show');
+      selectedAudience = 'eli5';
+      renderAudiences();
+      updateUI();
+    }
+
+    textInput.addEventListener('input', updateUI);
+
+    // ─── Call Gemini ─────────────────────────────────────────────────────────
+
+    async function callGemini(systemPrompt, userText) {
+      const res = await fetch(GEMINI_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `${systemPrompt}\n\nHere is the complex text:\n"${userText}"` }] }],
+          generationConfig: {
+            temperature: 0.7,
+          }
+        })
+      });
+      if (!res.ok) throw new Error(`API Error: ${res.status}`);
+      const data = await res.json();
+      const text = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      if (!text) throw new Error('Received empty response.');
+      return text;
+    }
+
+    async function generate() {
+      const text = textInput.value.trim();
+      if (!text) return;
+
+      errorBox.classList.remove('show');
+      resultSec.classList.remove('show');
+      loader.classList.add('show');
+      generateBtn.disabled = true;
+
+      const audienceObj = AUDIENCES.find(a => a.id === selectedAudience);
+      const sysPrompt = `You are a brilliant translating teacher. Your job is to take complex paragraphs and rewrite them.
+Your target audience for this explanation is: ${audienceObj.prompt}
+
+Guidelines:
+1. Don't just summarize; *explain* the concept clearly.
+2. Only output the actual explanation (no "Here is the explanation...").
+3. Use markdown for slight formatting like bolding key words, but avoid overly complex structural markdown. Make it easy to read.`;
+
+      try {
+        let result = await callGemini(sysPrompt, text);
+
+        // Very basic markdown parser to handle bold and paragraphs
+        result = result.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        result = result.replace(/\*(.*?)\*/g, '<em>$1</em>');
+        const paragraphs = result.split('\n\n').map(p => {
+          return `<p>${p.replace(/\n/g, '<br>')}</p>`;
+        }).join('');
+
+        explanationOutput.innerHTML = paragraphs;
+        resultSec.classList.add('show');
+
+        // scroll to result smoothly
+        setTimeout(() => {
+          resultSec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
+
+      } catch (err) {
+        errorBox.textContent = 'Oops! ' + err.message;
+        errorBox.classList.add('show');
+      } finally {
+        loader.classList.remove('show');
+        generateBtn.disabled = false;
+      }
+    }
+
+    function copyExplanation() {
+      const textToCopy = explanationOutput.innerText;
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const btn = document.getElementById('copy-btn');
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => btn.textContent = '📋 Copy', 2000);
+      });
+    }
+
+    // Init
+    renderExamples();
+    renderAudiences();
+    updateUI();
+  </script>
+</body>
+
+</html>
